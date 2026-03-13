@@ -1,0 +1,83 @@
+{
+    "bride": "Karthik",
+    "groom": "Subhiksha",
+    "monogram": "K & S",
+    "date": "2026-04-29",
+    "displayDate": "29 April 2026",
+    "time": "Muhurtham Ceremony",
+    "venue": "Arkula",
+    "venueAddress": "Mangaluru, Karnataka",
+    "tagline": "A celebration of love, grace, and a beautiful beginning.",
+    "heroImage": "https://images.unsplash.com/photo-1740417275343-4bf104a5f0b0?w=1600&q=80",
+    "story": [
+        {
+            "year": "Beginning",
+            "title": "A Journey of Love",
+            "text": "Two hearts, one journey. Karthik and Subhiksha found friendship, laughter, and love in life's little moments."
+        },
+        {
+            "year": "Together",
+            "title": "Moments that Matter",
+            "text": "Surrounded by family, blessings, and timeless traditions, they now begin a graceful forever together."
+        },
+        {
+            "year": "Forever",
+            "title": "Our New Chapter",
+            "text": "Every moment brings us closer to the day we say forever."
+        }
+    ],
+    "events": [
+        {
+            "id": 1,
+            "name": "Muhurtham",
+            "icon": "🪔",
+            "date": "29 April 2026",
+            "time": "Sacred Vows",
+            "location": "Arkula",
+            "description": "Sacred vows on 29 April 2026 in Arkula."
+        },
+        {
+            "id": 2,
+            "name": "Reception",
+            "icon": "🥂",
+            "date": "3 May 2026",
+            "time": "Evening Celebration",
+            "location": "Cordel Church Hall Kulshekar",
+            "description": "3 May 2026 at Cordel Church Hall Kulshekar."
+        }
+    ],
+    "gallery": [
+        {
+            "id": 1,
+            "src": "https://images.unsplash.com/photo-1753597944169-e8a051118552?w=800&q=80",
+            "alt": "A Hindu wedding ceremony taking place"
+        },
+        {
+            "id": 2,
+            "src": "https://images.unsplash.com/photo-1680490964562-60ee7fd82944?w=800&q=80",
+            "alt": "Indian Hindu wedding couple holding hands"
+        },
+        {
+            "id": 3,
+            "src": "https://images.unsplash.com/photo-1678263839027-645238d0af27?w=800&q=80",
+            "alt": "Indian bridal hands with marigold flower"
+        },
+        {
+            "id": 4,
+            "src": "https://images.unsplash.com/photo-1697801128778-57e23406cd94?w=800&q=80",
+            "alt": "Indian wedding ritual - group holding hands"
+        },
+        {
+            "id": 5,
+            "src": "https://images.unsplash.com/photo-1753597944320-26d7d7b5ecdb?w=800&q=80",
+            "alt": "Sacred conch shell - Hindu wedding ritual"
+        },
+        {
+            "id": 6,
+            "src": "https://images.unsplash.com/photo-1730175602795-138827f9623f?w=800&q=80",
+            "alt": "Indian wedding couple close up"
+        }
+    ],
+    "mapsEmbedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=74.84%2C12.82%2C74.92%2C12.93&layer=mapnik",
+    "mapsLink": "https://www.openstreetmap.org/#map=13/12.87/74.88"
+}

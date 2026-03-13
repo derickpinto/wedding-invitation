@@ -1,0 +1,536 @@
+/* Styling handled by Tailwind CSS + index.css */
+
+
+/* ── Page shell ────────────────────────────────── */
+.page-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: pageReveal 1.4s ease both;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Background atmosphere ─────────────────────── */
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 14% 18%, rgba(180, 60, 80, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 88% 84%, rgba(224, 120, 32, 0.16) 0%, transparent 55%),
+    linear-gradient(160deg, #150010 0%, #220510 35%, #1a0008 65%, #0f0005 100%);
+}
+
+.ambient-orb {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(212, 170, 90, 0.06) 0%, transparent 68%);
+  border-radius: 50%;
+  animation: orbPulse 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes orbPulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 1;
+  }
+}
+
+/* ── Invitation wrapper ─────────────────────────── */
+.invitation-wrap {
+  width: min(400px, 100%);
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Envelope stage ─────────────────────────────── */
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  perspective: 2000px;
+}
+
+/* ── Letter card ────────────────────────────────── */
+.letter {
+  position: absolute;
+  inset: 3.5% 5% 8%;
+  border-radius: 16px;
+  background: linear-gradient(170deg, #fffefb 0%, #fdf8f2 45%, #f8f0e8 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.18),
+    0 36px 72px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(26%) scale(0.9);
+  opacity: 0;
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1), opacity 700ms ease;
+  overflow: hidden;
+}
+
+/* ── Invite header ──────────────────────────────── */
+.invite-header {
+  padding: 20px 18px 10px;
+  text-align: center;
+  background: linear-gradient(180deg, #fefdfb 0%, #f9f3ea 100%);
+  border-bottom: 1px solid rgba(180, 148, 90, 0.16);
+}
+
+.monogram-small {
+  display: block;
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #9c7d4a;
+  line-height: 1;
+  letter-spacing: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+/* ── Gold divider ornament ──────────────────────── */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px auto;
+  width: 76%;
+  opacity: 0;
+  transform: scaleX(0.7);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.divider-ornament.lower {
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 140, 72, 0.55), transparent);
+}
+
+.divider-diamond {
+  font-size: 9px;
+  color: #b49050;
+  opacity: 0.8;
+}
+
+.invite-header h1 {
+  margin: 4px 0 6px;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(34px, 9vw, 48px);
+  line-height: 1.1;
+  color: #3e3438;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+/* ── Inner border frame ─────────────────────────── */
+.inner-border {
+  flex: 1;
+  margin: 10px 12px 12px;
+  border: 1px solid rgba(180, 148, 90, 0.18);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Invite body ────────────────────────────────── */
+.invite-body {
+  padding: 14px 18px 20px;
+  text-align: center;
+  color: #4b4147;
+  display: grid;
+  gap: 7px;
+  width: 100%;
+}
+
+.invite-label {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #7a6c6e;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.date-block {
+  margin: 4px 0;
+}
+
+.date {
+  margin: 0;
+  font-family: 'Italiana', serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #3e3438;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.venue-block {
+  margin: 2px 0;
+}
+
+.venue {
+  margin: 0;
+  font-family: 'Great Vibes', cursive;
+  font-size: 27px;
+  line-height: 1.2;
+  color: #3e3438;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.venue-sub {
+  margin: 2px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8a7a7c;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.note {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: #9a8c8e;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+/* ── RSVP button ────────────────────────────────── */
+.rsvp {
+  justify-self: center;
+  margin-top: 4px;
+  border: 1.5px solid rgba(160, 120, 58, 0.55);
+  border-radius: 999px;
+  height: 40px;
+  min-width: 118px;
+  font-family: 'Italiana', serif;
+  font-size: 16px;
+  letter-spacing: 0.15em;
+  background: transparent;
+  color: #7a5f28;
+  cursor: pointer;
+  transition: background 300ms ease, color 300ms ease, transform 220ms ease, box-shadow 300ms ease;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.rsvp:hover {
+  background: linear-gradient(135deg, #c8a452, #9e7520);
+  color: #fff8ec;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(150, 110, 28, 0.38);
+  transform: translateY(-2px);
+}
+
+/* ── Content reveal — staggered fade ───────────── */
+.content-visible .monogram-small {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+.content-visible .divider-ornament {
+  opacity: 1;
+  transform: scaleX(1);
+  transition-delay: 80ms;
+}
+
+.content-visible .invite-header h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 160ms;
+}
+
+.content-visible .invite-label:first-child {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 280ms;
+}
+
+.content-visible .invite-label:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 360ms;
+}
+
+.content-visible .date {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 460ms;
+}
+
+.content-visible .venue {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 560ms;
+}
+
+.content-visible .venue-sub {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 640ms;
+}
+
+.content-visible .note {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 720ms;
+}
+
+.content-visible .rsvp {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 840ms;
+}
+
+/* ── Envelope panels ────────────────────────────── */
+.envelope {
+  position: absolute;
+  inset: 0;
+  transition: opacity 450ms ease;
+}
+
+.envelope-back,
+.envelope-left,
+.envelope-right,
+.envelope-bottom,
+.envelope-flap {
+  position: absolute;
+}
+
+.envelope-back {
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(170deg, #faf7f5 0%, #f2edeb 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    0 16px 40px rgba(0, 0, 0, 0.28),
+    0 40px 80px rgba(0, 0, 0, 0.18);
+}
+
+.envelope-left {
+  left: 0;
+  top: 0;
+  width: 58%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: linear-gradient(160deg, #f0ece9 0%, #e6e0de 100%);
+}
+
+.envelope-right {
+  right: 0;
+  top: 0;
+  width: 58%;
+  height: 100%;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  background: linear-gradient(200deg, #f8f5f3 0%, #eae4e2 100%);
+}
+
+.envelope-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 57%;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #fefefe 0%, #f0eae8 60%, #e6e0de 100%);
+  border-radius: 0 0 20px 20px;
+}
+
+.envelope-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  clip-path: polygon(0 0, 50% 88%, 100% 0);
+  background: linear-gradient(180deg, #ffffff 0%, #ede8e6 80%);
+  border-radius: 20px 20px 0 0;
+  z-index: 5;
+  transition: transform 1000ms cubic-bezier(0.22, 0.9, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* ── Wax seal ───────────────────────────────────── */
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 86px;
+  height: 86px;
+  border: none;
+  border-radius: 50%;
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  color: #7a5010;
+  background: radial-gradient(circle at 34% 28%,
+      rgba(255, 244, 172, 0.92) 0%,
+      rgba(234, 178, 58, 0.92) 36%,
+      rgba(184, 116, 18, 0.96) 72%);
+  box-shadow:
+    0 0 0 3px rgba(198, 152, 55, 0.28),
+    0 8px 22px rgba(100, 62, 8, 0.48),
+    inset 0 -5px 12px rgba(118, 72, 8, 0.32),
+    inset 0 3px 7px rgba(255, 240, 158, 0.38);
+  cursor: pointer;
+  transition:
+    transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 350ms ease,
+    opacity 450ms ease;
+  animation: sealPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(198, 152, 55, 0.28),
+      0 8px 22px rgba(100, 62, 8, 0.48),
+      inset 0 -5px 12px rgba(118, 72, 8, 0.32),
+      inset 0 3px 7px rgba(255, 240, 158, 0.38);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(198, 152, 55, 0.12),
+      0 10px 28px rgba(100, 62, 8, 0.55),
+      inset 0 -5px 12px rgba(118, 72, 8, 0.32),
+      inset 0 3px 7px rgba(255, 240, 158, 0.38);
+  }
+}
+
+.seal:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow:
+    0 0 0 6px rgba(198, 152, 55, 0.22),
+    0 12px 30px rgba(100, 62, 8, 0.58),
+    inset 0 -5px 12px rgba(118, 72, 8, 0.32),
+    inset 0 3px 7px rgba(255, 240, 158, 0.38);
+  animation: none;
+}
+
+/* ── Opened state ───────────────────────────────── */
+.envelope-stage.opened .envelope-flap {
+  transform: rotateX(-176deg);
+}
+
+.envelope-stage.opened .seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+  pointer-events: none;
+  animation: none;
+}
+
+.envelope-stage.opened .envelope {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease 1500ms;
+}
+
+.envelope-stage.opened .letter {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition-delay: 360ms;
+}
+
+/* ── Hint text ──────────────────────────────────── */
+.hint {
+  margin-top: 18px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  font-size: 19px;
+  color: rgba(244, 214, 174, 0.72);
+  position: relative;
+  z-index: 2;
+  transition: opacity 600ms ease, transform 600ms ease;
+  animation: hintFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hint.hint-fade {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  animation: none;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 520px) {
+  .page-shell {
+    padding: 12px;
+  }
+
+  .invite-body {
+    padding-inline: 14px;
+  }
+
+  .date {
+    font-size: 12px;
+  }
+
+  .venue {
+    font-size: 24px;
+  }
+
+  .hint {
+    font-size: 17px;
+  }
+}
